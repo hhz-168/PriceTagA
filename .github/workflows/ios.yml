@@ -14,8 +14,8 @@ concurrency:
 
 jobs:
   build-and-test:
-    # macos-15 arm64 runner 連續兩次因容量不足拿不到機器，改用 macos-14 pool
-    runs-on: macos-14
+    # macos-15 連續兩次容量不足拿不到機器、macos-14 已不支援，改用 macos-latest
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
