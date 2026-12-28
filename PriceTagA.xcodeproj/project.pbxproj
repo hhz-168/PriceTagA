@@ -1,0 +1,514 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXFileReference section */
+		F0B04CAEA4E5DA097346EBE0 /* PriceTagAApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PriceTagAApp.swift;
+			sourceTree = "<group>";
+		};
+		F49933B2A32D31EFCFB077CA /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ContentView.swift;
+			sourceTree = "<group>";
+		};
+		E49BFC4EFBB2564275DB23FE /* Currency.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Currency.swift;
+			sourceTree = "<group>";
+		};
+		0040CADBCDD9CDA0FBEEFB42 /* PriceOCRService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PriceOCRService.swift;
+			sourceTree = "<group>";
+		};
+		68BC70CE993ECA144BCC22E3 /* PriceParser.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PriceParser.swift;
+			sourceTree = "<group>";
+		};
+		B29770672A6FFE99BF8B4B0D /* ExchangeRateService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ExchangeRateService.swift;
+			sourceTree = "<group>";
+		};
+		98995EA322BF7C27D24E74C8 /* LocationCurrencyService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LocationCurrencyService.swift;
+			sourceTree = "<group>";
+		};
+		9052AD6B5D3867BD178DE3BC /* CameraPicker.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CameraPicker.swift;
+			sourceTree = "<group>";
+		};
+		5ABE46A79004B43AFEFD6B9E /* PriceParserTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PriceParserTests.swift;
+			sourceTree = "<group>";
+		};
+		BEB5BA68B17F722E0E2F9DB1 /* ExchangeRateTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ExchangeRateTests.swift;
+			sourceTree = "<group>";
+		};
+		2BDF2B98DFFEEAD97C533160 /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		F4520D96AC0EDB42E750BB2B /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		84337AD8D27FCD69AF2C4FC2 /* PriceTagA.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = PriceTagA.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		DFDED23FA58339F9273F6C84 /* PriceTagATests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = PriceTagATests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXBuildFile section */
+		AD645AC67DF3A5FFAACFD085 /* PriceTagAApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F0B04CAEA4E5DA097346EBE0 /* PriceTagAApp.swift */;
+		};
+		8C9155BE6CFAC86E5231C0A3 /* ContentView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F49933B2A32D31EFCFB077CA /* ContentView.swift */;
+		};
+		B076D60249394B665E16700A /* Currency.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E49BFC4EFBB2564275DB23FE /* Currency.swift */;
+		};
+		AA6E1D92C68B6CF542E46C68 /* PriceOCRService.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0040CADBCDD9CDA0FBEEFB42 /* PriceOCRService.swift */;
+		};
+		17B8C4BC06093DB355025A54 /* PriceParser.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 68BC70CE993ECA144BCC22E3 /* PriceParser.swift */;
+		};
+		85F21844BE29BAF2D4E0284B /* ExchangeRateService.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B29770672A6FFE99BF8B4B0D /* ExchangeRateService.swift */;
+		};
+		27772358EBFC1A6166C7D659 /* LocationCurrencyService.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 98995EA322BF7C27D24E74C8 /* LocationCurrencyService.swift */;
+		};
+		1DC7E4026CB2C6C44DE9C9A4 /* CameraPicker.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9052AD6B5D3867BD178DE3BC /* CameraPicker.swift */;
+		};
+		DC03AAD0E7E24E6E2D8F4BB3 /* PriceParserTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5ABE46A79004B43AFEFD6B9E /* PriceParserTests.swift */;
+		};
+		48E3B52358091949278A4B0B /* ExchangeRateTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BEB5BA68B17F722E0E2F9DB1 /* ExchangeRateTests.swift */;
+		};
+		6B297EEBE4E5EA27D1685269 /* PrivacyInfo.xcprivacy in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2BDF2B98DFFEEAD97C533160 /* PrivacyInfo.xcprivacy */;
+		};
+		7D1DBA83F5517888388F38D2 /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = F4520D96AC0EDB42E750BB2B /* Assets.xcassets */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXGroup section */
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+						E49BFC4EFBB2564275DB23FE /* Currency.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		609874F33224C0C09F1FEE42 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+						0040CADBCDD9CDA0FBEEFB42 /* PriceOCRService.swift */,
+						68BC70CE993ECA144BCC22E3 /* PriceParser.swift */,
+						B29770672A6FFE99BF8B4B0D /* ExchangeRateService.swift */,
+						98995EA322BF7C27D24E74C8 /* LocationCurrencyService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+						9052AD6B5D3867BD178DE3BC /* CameraPicker.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		82CF2A43A7100F086D7FCFDD /* PriceTagA */ = {
+			isa = PBXGroup;
+			children = (
+						F0B04CAEA4E5DA097346EBE0 /* PriceTagAApp.swift */,
+						F49933B2A32D31EFCFB077CA /* ContentView.swift */,
+						A1C86A29E589D48EC70B6A32 /* Models */,
+						609874F33224C0C09F1FEE42 /* Services */,
+						38DF21AEF4612506D6BE5CBE /* Views */,
+						F4520D96AC0EDB42E750BB2B /* Assets.xcassets */,
+				2BDF2B98DFFEEAD97C533160 /* PrivacyInfo.xcprivacy */,
+			);
+			path = PriceTagA;
+			sourceTree = "<group>";
+		};
+		A0937472EE5878FA82CB0F7E /* PriceTagATests */ = {
+			isa = PBXGroup;
+			children = (
+						5ABE46A79004B43AFEFD6B9E /* PriceParserTests.swift */,
+						BEB5BA68B17F722E0E2F9DB1 /* ExchangeRateTests.swift */,
+			);
+			path = PriceTagATests;
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+						84337AD8D27FCD69AF2C4FC2 /* PriceTagA.app */,
+						DFDED23FA58339F9273F6C84 /* PriceTagATests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+						82CF2A43A7100F086D7FCFDD /* PriceTagA */,
+						A0937472EE5878FA82CB0F7E /* PriceTagATests */,
+						547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2FB286088BD0BF8AE88E0D78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+						AD645AC67DF3A5FFAACFD085 /* PriceTagAApp.swift in Sources */,
+						8C9155BE6CFAC86E5231C0A3 /* ContentView.swift in Sources */,
+						B076D60249394B665E16700A /* Currency.swift in Sources */,
+						AA6E1D92C68B6CF542E46C68 /* PriceOCRService.swift in Sources */,
+						17B8C4BC06093DB355025A54 /* PriceParser.swift in Sources */,
+						85F21844BE29BAF2D4E0284B /* ExchangeRateService.swift in Sources */,
+						27772358EBFC1A6166C7D659 /* LocationCurrencyService.swift in Sources */,
+						1DC7E4026CB2C6C44DE9C9A4 /* CameraPicker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		253B7D7D35FBA95AB93123FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+						DC03AAD0E7E24E6E2D8F4BB3 /* PriceParserTests.swift in Sources */,
+						48E3B52358091949278A4B0B /* ExchangeRateTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B156C1E46BE15DE52AC798A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+						7D1DBA83F5517888388F38D2 /* Assets.xcassets in Resources */,
+				6B297EEBE4E5EA27D1685269 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEF6360BABEEC5F0BD5D8647 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9E88FEF503C1E40FDF23CCDE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56361F60CA31B6C99997FAC5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		193D0A8035DE97CF1A3652FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70;
+			remoteInfo = PriceTagA;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		5A0AB56B64A077C4F9DAD608 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* PriceTagA */;
+			targetProxy = 193D0A8035DE97CF1A3652FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXNativeTarget section */
+		E3435DDA2687639586BF0B70 /* PriceTagA */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "PriceTagA" */;
+			buildPhases = (
+						2FB286088BD0BF8AE88E0D78 /* Sources */,
+						9E88FEF503C1E40FDF23CCDE /* Frameworks */,
+						B156C1E46BE15DE52AC798A1 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = PriceTagA;
+			productName = PriceTagA;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* PriceTagA.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A700229C3AC2DAE057FE5B27 /* PriceTagATests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F471B4923D46E58DCE40A0E /* Build configuration list for PBXNativeTarget "PriceTagATests" */;
+			buildPhases = (
+						253B7D7D35FBA95AB93123FF /* Sources */,
+						56361F60CA31B6C99997FAC5 /* Frameworks */,
+						CEF6360BABEEC5F0BD5D8647 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+						5A0AB56B64A077C4F9DAD608 /* PBXTargetDependency */,
+			);
+			name = PriceTagATests;
+			productName = PriceTagATests;
+			productReference = DFDED23FA58339F9273F6C84 /* PriceTagATests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+						BuildIndependentTargetsInParallel = 1;
+						LastSwiftUpdateCheck = 1600;
+						LastUpgradeCheck = 1600;
+						TargetAttributes = {
+							E3435DDA2687639586BF0B70 = {
+								CreatedOnToolsVersion = 16.0;
+							};
+							A700229C3AC2DAE057FE5B27 = {
+								CreatedOnToolsVersion = 16.0;
+								TestTargetID = E3435DDA2687639586BF0B70;
+							};
+						};
+			};
+			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "PriceTagA" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+						en,
+						Base,
+						"zh-Hant",
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+						E3435DDA2687639586BF0B70 /* PriceTagA */,
+						A700229C3AC2DAE057FE5B27 /* PriceTagATests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		35D0387E8A36F09B2F1874B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						CLANG_ENABLE_MODULES = YES;
+						IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+						SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		19B69E46700831D730A5F9AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						ALWAYS_SEARCH_USER_PATHS = NO;
+						CLANG_ENABLE_MODULES = YES;
+						IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+						SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5129F47484156CFE0A2B0B98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "價籤換算";
+						ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						ENABLE_PREVIEWS = YES;
+						GENERATE_INFOPLIST_FILE = YES;
+						INFOPLIST_KEY_NSCameraUsageDescription = "拍攝價籤以辨識價格";
+						INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "依所在地判斷價籤幣別";
+						INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "選擇價籤照片以辨識價格";
+						INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+						INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+						INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+						INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.houzin.pricetaga;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOC_STRINGS = YES;
+						TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0DC4A93B97866A7C66FF0056 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "價籤換算";
+						ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						ENABLE_PREVIEWS = YES;
+						GENERATE_INFOPLIST_FILE = YES;
+						INFOPLIST_KEY_NSCameraUsageDescription = "拍攝價籤以辨識價格";
+						INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "依所在地判斷價籤幣別";
+						INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "選擇價籤照片以辨識價格";
+						INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+						INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+						INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+						INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.houzin.pricetaga;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_EMIT_LOC_STRINGS = YES;
+						TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FFC59DEE43958AEBE3B7C3EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.houzin.pricetaga.tests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						TARGETED_DEVICE_FAMILY = 1;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PriceTagA.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PriceTagA";
+			};
+			name = Debug;
+		};
+		D740128B8B59F2FC0125BD3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+						BUNDLE_LOADER = "$(TEST_HOST)";
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = "";
+						GENERATE_INFOPLIST_FILE = YES;
+						LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+						MARKETING_VERSION = 1.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.houzin.pricetaga.tests;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						TARGETED_DEVICE_FAMILY = 1;
+						TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PriceTagA.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PriceTagA";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "PriceTagA" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+						35D0387E8A36F09B2F1874B0 /* Debug */,
+						19B69E46700831D730A5F9AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "PriceTagA" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+						5129F47484156CFE0A2B0B98 /* Debug */,
+						0DC4A93B97866A7C66FF0056 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0F471B4923D46E58DCE40A0E /* Build configuration list for PBXNativeTarget "PriceTagATests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+						FFC59DEE43958AEBE3B7C3EC /* Debug */,
+						D740128B8B59F2FC0125BD3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
