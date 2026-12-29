@@ -12,7 +12,9 @@ concurrency:
 
 jobs:
   archive-upload:
-    runs-on: macos-latest
+    # macos-latest (arm64) 連續 4 次容量不足排隊 15 分鐘被取消；
+    # 改用 Intel pool（同 macOS 26 / Xcode，archive iOS arm64 不受影響）
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
