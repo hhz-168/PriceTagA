@@ -36,6 +36,11 @@ struct ContentView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
+                    HStack {
+                        Text("價籤換算")
+                            .font(.title3.bold())
+                        Spacer()
+                    }
                     photoSection
                     captureButtons
                     if !candidates.isEmpty { candidateSection }
@@ -65,8 +70,7 @@ struct ContentView: View {
                 )
                 .ignoresSafeArea()
             )
-            .navigationTitle("價籤換算")
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
