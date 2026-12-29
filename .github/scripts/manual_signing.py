@@ -43,7 +43,7 @@ def make_token():
 TOKEN = make_token()
 
 
-def api(method, path, payload=None):
+def api(method, path, payload=None, fatal=True):
     url = path if path.startswith("http") else API + path
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
@@ -54,8 +54,10 @@ def api(method, path, payload=None):
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        print(f"::error::ASC API {method} {path} -> HTTP {e.code}: {body}")
-        raise SystemExit(1)
+        print(f"ASC API {method} {path} -> HTTP {e.code}: {body}")
+        if fatal:
+            raise SystemExit(1)
+        return None
 
 
 def list_all(path):
@@ -77,11 +79,20 @@ def main():
         dist_key = serialization.load_pem_private_key(f.read(), password=None)
     our_numbers = dist_key.public_key().public_numbers()
 
+    # Inventory first (diagnoses role/limit problems from the run log).
+    all_certs, _ = list_all("/v1/certificates?limit=200")
+    for c in all_certs:
+        a = c["attributes"]
+        print(f"existing certificate: type={a.get('certificateType')} "
+              f"name={a.get('name')} expires={a.get('expirationDate')} "
+              f"id={c['id']}")
+    if not all_certs:
+        print("existing certificates: none")
+
     # Reuse a distribution certificate matching our private key, else create.
     cert = None
-    certs, _ = list_all(
-        "/v1/certificates?filter[certificateType]=DISTRIBUTION,IOS_DISTRIBUTION"
-        "&limit=200")
+    certs = [c for c in all_certs if c["attributes"].get("certificateType")
+             in ("DISTRIBUTION", "IOS_DISTRIBUTION")]
     for c in certs:
         der = base64.b64decode(c["attributes"]["certificateContent"])
         pub = x509.load_der_x509_certificate(der).public_key().public_numbers()
@@ -96,11 +107,20 @@ def main():
                                       "PriceTagA Distribution")]))
                .sign(dist_key, hashes.SHA256()))
         csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
-        cert = api("POST", "/v1/certificates", {"data": {
-            "type": "certificates",
-            "attributes": {"csrContent": csr_pem,
-                           "certificateType": "DISTRIBUTION"}}})["data"]
-        print(f"Created distribution certificate {cert['id']}")
+        for cert_type in ("DISTRIBUTION", "IOS_DISTRIBUTION"):
+            resp = api("POST", "/v1/certificates", {"data": {
+                "type": "certificates",
+                "attributes": {"csrContent": csr_pem,
+                               "certificateType": cert_type}}}, fatal=False)
+            if resp is not None:
+                cert = resp["data"]
+                print(f"Created {cert_type} certificate {cert['id']}")
+                break
+        if cert is None:
+            print("::error::Could not create a distribution certificate "
+                  "with this API key (see HTTP errors above). The key "
+                  "likely lacks the Admin role / Certificates access.")
+            raise SystemExit(1)
 
     der = base64.b64decode(cert["attributes"]["certificateContent"])
     cert_pem = x509.load_der_x509_certificate(der).public_bytes(
