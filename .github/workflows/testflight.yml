@@ -40,24 +40,13 @@ jobs:
           echo "ASC_KEY_PATH=$RUNNER_TEMP/private_keys/AuthKey_${APPLE_API_KEY}.p8" >> "$GITHUB_ENV"
       - name: Show Xcode version
         run: xcodebuild -version
-      - name: Archive (automatic signing via ASC API key)
-        run: |
-          xcodebuild archive \
-            -project PriceTagA.xcodeproj \
-            -scheme PriceTagA \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/PriceTagA.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$APPLE_API_KEY" \
-            -authenticationKeyIssuerID "$APPLE_API_ISSUER" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic
-      # Automatic (cloud) signing at export needs an Admin API key; the
-      # existing key gets "Cloud signing permission error". Create/reuse a
-      # distribution certificate + App Store profile via the ASC API and
-      # export with manual signing instead.
+      # Automatic signing is unusable here: export-time cloud signing needs
+      # an Admin API key ("Cloud signing permission error" with the existing
+      # key), and archive-time automatic signing mints a per-machine Apple
+      # Development certificate that ephemeral runners then conflict with
+      # ("Revoke certificate ... private key is not installed"). Create/reuse
+      # a distribution certificate + App Store profile via the ASC API and
+      # archive/export with manual signing instead.
       - name: Prepare manual distribution signing
         env:
           APPLE_DIST_PRIVATE_KEY: ${{ secrets.APPLE_DIST_PRIVATE_KEY }}
@@ -101,6 +90,18 @@ jobs:
                "$dir/$PROFILE_UUID.mobileprovision"
           done
           echo "Installed provisioning profile ($PROFILE_UUID)"
+      - name: Archive (manual distribution signing)
+        run: |
+          xcodebuild archive \
+            -project PriceTagA.xcodeproj \
+            -scheme PriceTagA \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/PriceTagA.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$DIST_PROFILE_NAME"
       - name: Export and upload to TestFlight
         run: |
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
