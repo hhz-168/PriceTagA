@@ -73,6 +73,7 @@ struct ContentView: View {
                 }
             }
         }
+        .preferredColorScheme(.light)
         .task {
             await rates.refreshIfNeeded()
             if location.isAuthorized { location.locate() }
