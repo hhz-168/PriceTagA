@@ -343,7 +343,7 @@ struct ContentView: View {
                 }
                 .accessibilityLabel("重新定位")
             } else {
-                Text(location.errorMessage ?? "依地點自動判斷幣別")
+                Text(location.errorMessage.map { LocalizedStringKey($0) } ?? "依地點自動判斷幣別")
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("定位判斷") { location.locate() }
