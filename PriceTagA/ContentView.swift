@@ -66,6 +66,7 @@ struct ContentView: View {
                 .ignoresSafeArea()
             )
             .navigationTitle("價籤換算")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

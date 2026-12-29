@@ -1,0 +1,110 @@
+{
+  "zh-Hant": {
+    "name": "價籤換算",
+    "subtitle": "拍價籤，立刻換算成台幣",
+    "promotionalText": "出國買東西不用心算：拍下價籤，自動辨識價格並換算。",
+    "keywords": "匯率,換算,價籤,旅遊,購物,日幣,韓元,泰銖,貨幣,OCR,超市,免稅",
+    "description": "出國購物時，看到外幣價籤總要心算半天？價籤換算只要拍一張照，就能自動辨識價格並換算成你熟悉的幣別。\n\n功能特色：\n• 拍照或從相簿選圖，iOS 內建 OCR 在裝置上辨識價格，不上傳照片\n• 自動判斷含稅／未稅價格，候選價格一目了然，點選即可\n• 依所在地自動判斷當地幣別，也可手動切換\n• 免費匯率每 8 小時更新一次，離線也能用上次的匯率\n• 支援 160 多種幣別與 12 種介面語言\n• 不收集任何個人資料，無廣告、無追蹤\n\n在日本超市、韓國藥妝、泰國夜市，拍下價籤就知道多少錢。",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "en-US": {
+    "name": "PriceTagA",
+    "subtitle": "Snap a tag, convert the price",
+    "promotionalText": "No more mental math abroad: snap a price tag and see it in your currency.",
+    "keywords": "currency,converter,exchange,rate,travel,shopping,price,tag,OCR,yen,won,baht",
+    "description": "Shopping abroad and tired of doing mental math at every price tag? PriceTagA reads the price from a photo and converts it to your currency instantly.\n\nFeatures:\n• Snap a photo or pick one — on-device iOS OCR, photos never leave your phone\n• Smart detection of tax-included vs tax-excluded prices, with tappable candidates\n• Local currency detected from your location, or pick manually\n• Free exchange rates refreshed every 8 hours; works offline with cached rates\n• 160+ currencies and 12 interface languages\n• No data collection, no ads, no tracking\n\nAt a supermarket in Japan, a drugstore in Korea, or a night market in Thailand — snap the tag and know the price.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "ja": {
+    "name": "値札換算",
+    "subtitle": "値札を撮るだけで換算",
+    "promotionalText": "海外で暗算不要。値札を撮れば自国通貨で表示。",
+    "keywords": "為替,換算,値札,旅行,買い物,通貨,レート,OCR,スーパー,免税",
+    "description": "海外旅行で値札を見るたび暗算していませんか？値札換算は写真から価格を読み取り、すぐに換算します。\n\n特長：\n• 撮影または写真選択、iOS内蔵OCRで端末内処理、写真は送信されません\n• 税込・税抜価格を自動判定、候補をタップで選択\n• 現在地から現地通貨を自動判定、手動切替も可能\n• 無料為替レートを8時間ごとに更新、オフラインでも利用可\n• 160以上の通貨、12言語対応\n• データ収集なし、広告なし、追跡なし\n\n日本のスーパー、韓国のドラッグストア、タイのナイトマーケットで、撮るだけで価格が分かります。",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "ko": {
+    "name": "가격표 환산",
+    "subtitle": "가격표 찍으면 바로 환산",
+    "promotionalText": "해외에서 암산 그만! 가격표를 찍으면 내 통화로 보여줍니다.",
+    "keywords": "환율,환산,가격표,여행,쇼핑,통화,OCR,슈퍼,면세,엔화",
+    "description": "해외 쇼핑할 때마다 가격표를 보며 암산하시나요? 가격표 환산은 사진에서 가격을 읽어 바로 환산해 줍니다.\n\n특징:\n• 촬영 또는 사진 선택, iOS 내장 OCR 기기 내 처리, 사진 전송 없음\n• 세금 포함/별도 가격 자동 판단, 후보 탭 선택\n• 위치로 현지 통화 자동 판단, 수동 전환 가능\n• 무료 환율 8시간마다 갱신, 오프라인 사용 가능\n• 160개 이상 통화, 12개 언어 지원\n• 데이터 수집 없음, 광고 없음, 추적 없음\n\n일본 슈퍼, 한국 드럭스토어, 태국 야시장에서 찍으면 바로 가격을 알 수 있습니다.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "zh-Hans": {
+    "name": "价签换算",
+    "subtitle": "拍价签，立刻换算",
+    "promotionalText": "出国购物不用心算：拍下价签，自动识别价格并换算。",
+    "keywords": "汇率,换算,价签,旅游,购物,日元,韩元,泰铢,货币,OCR,超市",
+    "description": "出国购物时，看到外币价签总要心算半天？价签换算只要拍一张照，就能自动识别价格并换算成你熟悉的币别。\n\n功能特色：\n• 拍照或从相册选图，iOS 内建 OCR 在设备上识别价格，不上传照片\n• 自动判断含税／未税价格，候选价格一目了然，点选即可\n• 依所在地自动判断当地币别，也可手动切换\n• 免费汇率每 8 小时更新一次，离线也能用上次的汇率\n• 支持 160 多种币别与 12 种界面语言\n• 不收集任何个人数据，无广告、无追踪\n\n在日本超市、韩国药妆、泰国夜市，拍下价签就知道多少钱。",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "th": {
+    "name": "PriceTagA",
+    "subtitle": "ถ่ายป้ายราคา แปลงทันที",
+    "promotionalText": "ไม่ต้องคิดเลขเวลาเที่ยว ถ่ายป้ายราคาแล้วดูเป็นเงินของคุณ",
+    "keywords": "อัตราแลกเปลี่ยน,แปลงเงิน,ป้ายราคา,ท่องเที่ยว,ช้อปปิ้ง,สกุลเงิน,OCR",
+    "description": "ช้อปปิ้งต่างประเทศแล้วเบื่อคิดเลขทุกป้ายราคา? PriceTagA อ่านราคาจากรูปและแปลงเป็นสกุลเงินของคุณทันที\n\nคุณสมบัติ:\n• ถ่ายรูปหรือเลือกรูป OCR ในเครื่อง iOS รูปไม่ออกจากโทรศัพท์\n• แยกแยะราคารวมภาษี/ไม่รวมภาษีอัตโนมัติ แตะเลือกได้\n• ตรวจสกุลเงินท้องถิ่นจากตำแหน่ง หรือเลือกเอง\n• อัตราแลกเปลี่ยนฟรี อัปเดตทุก 8 ชั่วโมง ใช้ออฟไลน์ได้\n• 160+ สกุลเงิน 12 ภาษา\n• ไม่เก็บข้อมูล ไม่มีโฆษณา ไม่ติดตาม\n\nซูเปอร์มาร์เก็ตญี่ปุ่น ร้านยาเกาหลี ตลาดกลางคืนไทย ถ่ายแล้วรู้ราคาเลย",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "vi": {
+    "name": "PriceTagA",
+    "subtitle": "Chụp nhãn giá, quy đổi ngay",
+    "promotionalText": "Khỏi nhẩm tính khi du lịch: chụp nhãn giá, xem ngay tiền của bạn.",
+    "keywords": "tỷ giá,quy đổi,nhãn giá,du lịch,mua sắm,tiền tệ,OCR,siêu thị",
+    "description": "Mua sắm nước ngoài mà phải nhẩm tính từng nhãn giá? PriceTagA đọc giá từ ảnh và quy đổi sang tiền của bạn ngay lập tức.\n\nTính năng:\n• Chụp hoặc chọn ảnh, OCR iOS trên máy, ảnh không rời điện thoại\n• Tự nhận diện giá đã gồm thuế/chưa thuế, chạm để chọn\n• Tự nhận tiền tệ địa phương theo vị trí, hoặc chọn tay\n• Tỷ giá miễn phí cập nhật mỗi 8 giờ, dùng offline được\n• 160+ loại tiền, 12 ngôn ngữ\n• Không thu thập dữ liệu, không quảng cáo, không theo dõi\n\nSiêu thị Nhật, nhà thuốc Hàn, chợ đêm Thái — chụp là biết giá.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "de-DE": {
+    "name": "PriceTagA",
+    "subtitle": "Foto machen, Preis umrechnen",
+    "promotionalText": "Kein Kopfrechnen im Urlaub: Schild fotografieren, Preis in Ihrer Währung sehen.",
+    "keywords": "Währung,Umrechner,Wechselkurs,Reise,Einkaufen,Preisschild,OCR,Yen",
+    "description": "Einkaufen im Ausland und ständiges Kopfrechnen an jedem Preisschild? PriceTagA liest den Preis aus einem Foto und rechnet ihn sofort um.\n\nFunktionen:\n• Foto aufnehmen oder auswählen — OCR auf dem Gerät, Fotos verlassen das Handy nie\n• Erkennt Preise mit/ohne Steuer, Kandidaten antippen genügt\n• Landeswährung per Standort erkannt oder manuell gewählt\n• Kostenlose Kurse alle 8 Stunden aktualisiert, offline nutzbar\n• 160+ Währungen, 12 Sprachen\n• Keine Datenerfassung, keine Werbung, kein Tracking\n\nSupermarkt in Japan, Drogerie in Korea, Nachtmarkt in Thailand — fotografieren und Preis wissen.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "fr-FR": {
+    "name": "PriceTagA",
+    "subtitle": "Photo de prix, conversion",
+    "promotionalText": "Fini le calcul mental en voyage : photographiez l'étiquette, voyez le prix chez vous.",
+    "keywords": "devise,convertisseur,taux,change,voyage,shopping,étiquette,OCR,yen",
+    "description": "En voyage, vous calculez de tête devant chaque étiquette ? PriceTagA lit le prix sur une photo et le convertit instantanément.\n\nFonctions :\n• Photo ou image de la photothèque — OCR iOS sur l'appareil, aucune photo envoyée\n• Détection prix TTC / HT, touchez le bon candidat\n• Devise locale détectée via le lieu, ou choix manuel\n• Taux gratuits actualisés toutes les 8 h, utilisable hors ligne\n• Plus de 160 devises, 12 langues\n• Aucune collecte de données, aucune pub, aucun suivi\n\nSupermarché au Japon, parapharmacie en Corée, marché de nuit en Thaïlande : photographiez, c'est converti.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "es-ES": {
+    "name": "PriceTagA",
+    "subtitle": "Foto la etiqueta y convierte",
+    "promotionalText": "Sin cálculos mentales de viaje: fotografía la etiqueta y mírala en tu moneda.",
+    "keywords": "moneda,conversor,tipo,cambio,viaje,compras,etiqueta,OCR,yen",
+    "description": "¿De compras en el extranjero calculando de cabeza cada etiqueta? PriceTagA lee el precio de una foto y lo convierte al instante.\n\nFunciones:\n• Haz una foto o elige una: OCR de iOS en el dispositivo, las fotos no salen del móvil\n• Detecta precios con/sin impuestos, toca el candidato correcto\n• Moneda local detectada por ubicación o elección manual\n• Tipos gratuitos actualizados cada 8 h, funciona sin conexión\n• Más de 160 monedas y 12 idiomas\n• Sin recopilación de datos, sin anuncios, sin rastreo\n\nSupermercado en Japón, farmacia en Corea, mercado nocturno en Tailandia: fotografía y listo.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "it": {
+    "name": "PriceTagA",
+    "subtitle": "Foto cartellino, converti",
+    "promotionalText": "Niente calcoli a mente in viaggio: fotografa il cartellino e vedi il prezzo a casa tua.",
+    "keywords": "valuta,convertitore,tasso,cambio,viaggio,shopping,cartellino,OCR,yen",
+    "description": "In viaggio all'estero fai calcoli a mente davanti a ogni cartellino? PriceTagA legge il prezzo da una foto e lo converte subito.\n\nFunzioni:\n• Scatta o scegli una foto — OCR iOS sul dispositivo, le foto non lasciano il telefono\n• Rileva prezzi con/senza tasse, tocca il candidato giusto\n• Valuta locale rilevata dalla posizione o scelta manuale\n• Tassi gratuiti aggiornati ogni 8 ore, funziona offline\n• Oltre 160 valute e 12 lingue\n• Nessuna raccolta dati, nessuna pubblicità, nessun tracciamento\n\nSupermercato in Giappone, farmacia in Corea, mercato notturno in Thailandia: fotografa e sai il prezzo.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  },
+  "id": {
+    "name": "PriceTagA",
+    "subtitle": "Foto label, langsung konversi",
+    "promotionalText": "Tak perlu hitung mental saat liburan: foto label, lihat harga dalam mata uangmu.",
+    "keywords": "kurs,konversi,mata uang,perjalanan,belanja,label,harga,OCR,yen",
+    "description": "Belanja di luar negeri dan lelah menghitung setiap label harga? PriceTagA membaca harga dari foto dan mengonversinya seketika.\n\nFitur:\n• Ambil atau pilih foto — OCR iOS di perangkat, foto tidak pernah keluar ponsel\n• Deteksi harga termasuk/belum pajak, ketuk kandidat yang benar\n• Mata uang lokal terdeteksi dari lokasi, atau pilih manual\n• Kurs gratis diperbarui tiap 8 jam, bisa offline\n• 160+ mata uang dan 12 bahasa\n• Tanpa pengumpulan data, tanpa iklan, tanpa pelacakan\n\nSupermarket Jepang, toko obat Korea, pasar malam Thailand — foto dan tahu harganya.",
+    "supportUrl": "https://github.com/hhz-168/PriceTagA",
+    "privacyPolicyUrl": "https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md"
+  }
+}
