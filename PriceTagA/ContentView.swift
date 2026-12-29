@@ -35,17 +35,36 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: 18) {
                     photoSection
                     captureButtons
                     if !candidates.isEmpty { candidateSection }
                     conversionSection
-                    locationSection
-                    rateSection
+                    VStack(spacing: 14) {
+                        locationSection
+                        Divider()
+                        rateSection
+                    }
+                    .padding(16)
+                    .background(.white.opacity(0.7), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .strokeBorder(.black.opacity(0.05))
+                    }
                     if !recognizedLines.isEmpty { ocrTextSection }
                 }
-                .padding()
+                .padding(.horizontal, 18)
+                .padding(.vertical, 14)
             }
+            .background(
+                LinearGradient(
+                    colors: [Color(red: 0.93, green: 0.95, blue: 1.0),
+                             Color(red: 0.90, green: 0.98, blue: 0.96),
+                             Color(.systemBackground)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .ignoresSafeArea()
+            )
             .navigationTitle("價籤換算")
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -96,17 +115,36 @@ struct ContentView: View {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
-                    .frame(maxHeight: 280)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .frame(maxHeight: 300)
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .shadow(color: .black.opacity(0.18), radius: 14, y: 6)
+                    .overlay(alignment: .bottomTrailing) {
+                        if isRecognizing {
+                            ProgressView()
+                                .padding(10)
+                                .background(.ultraThinMaterial, in: Circle())
+                                .padding(10)
+                        }
+                    }
             } else {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.secondary.opacity(0.12))
-                    .frame(height: 180)
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(.white.opacity(0.55))
+                    .frame(height: 190)
                     .overlay {
-                        VStack(spacing: 8) {
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [7, 5]))
+                            .foregroundStyle(brandGradient)
+                            .opacity(0.55)
+                    }
+                    .overlay {
+                        VStack(spacing: 10) {
                             Image(systemName: "camera.viewfinder")
-                                .font(.largeTitle)
+                                .font(.system(size: 44, weight: .light))
+                                .foregroundStyle(brandGradient)
                             Text("拍價籤，自動辨識價格換算")
+                                .font(.headline)
+                            Text("支援各國超市價籤，免打字")
+                                .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -119,28 +157,30 @@ struct ContentView: View {
             Button {
                 showCamera = true
             } label: {
-                Label("拍照", systemImage: "camera.fill")
+                Label("拍照辨識", systemImage: "camera.fill")
+                    .font(.headline)
                     .frame(maxWidth: .infinity)
+                    .padding(.vertical, 15)
+                    .foregroundStyle(.white)
+                    .background(brandGradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: Color(red: 0.25, green: 0.45, blue: 0.95).opacity(0.35), radius: 10, y: 5)
             }
-            .buttonStyle(.borderedProminent)
             .disabled(!UIImagePickerController.isSourceTypeAvailable(.camera) || isRecognizing)
 
             Button {
                 showPhotoPicker = true
             } label: {
-                Label("從相簿選", systemImage: "photo.on.rectangle")
-                    .frame(maxWidth: .infinity)
+                Label("相簿", systemImage: "photo.on.rectangle")
+                    .font(.headline)
+                    .frame(width: 104)
+                    .padding(.vertical, 15)
+                    .background(.white.opacity(0.75), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(.black.opacity(0.06))
+                    }
             }
-            .buttonStyle(.bordered)
             .disabled(isRecognizing)
-        }
-        .controlSize(.large)
-        .overlay {
-            if isRecognizing {
-                ProgressView("辨識中…")
-                    .padding(12)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10))
-            }
         }
         .alert("辨識失敗", isPresented: Binding(
             get: { ocrErrorMessage != nil },
@@ -153,82 +193,130 @@ struct ContentView: View {
     }
 
     private var candidateSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("辨識到的價格（點選正確的那個）")
-                .font(.subheadline)
+        VStack(alignment: .leading, spacing: 10) {
+            Label("辨識到的價格，點選正確的那個", systemImage: "text.viewfinder")
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(candidates) { candidate in
+                        let selected = amount == candidate.value
                         Button {
-                            amountText = Self.amountString(candidate.value)
+                            withAnimation(.snappy) {
+                                amountText = Self.amountString(candidate.value)
+                            }
                         } label: {
                             VStack(spacing: 2) {
                                 Text(CurrencyInfo.info(for: sourceCode).formatted(candidate.value))
-                                    .font(.headline)
+                                    .font(.headline.monospacedDigit())
                                 Text(candidate.lineText)
                                     .font(.caption2)
                                     .lineLimit(1)
-                                    .foregroundStyle(.secondary)
+                                    .opacity(0.75)
                             }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 10)
+                            .foregroundStyle(selected ? .white : .primary)
+                            .background {
+                                if selected {
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(brandGradient)
+                                } else {
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(.white.opacity(0.8))
+                                }
+                            }
+                            .overlay {
+                                if !selected {
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .strokeBorder(.black.opacity(0.07))
+                                }
+                            }
                         }
-                        .buttonStyle(.bordered)
-                        .tint(amount == candidate.value ? .accentColor : .secondary)
                     }
                 }
+                .padding(.vertical, 2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var conversionSection: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 10) {
-                TextField("金額", text: $amountText)
-                    .keyboardType(.decimalPad)
-                    .font(.title2)
-                    .multilineTextAlignment(.trailing)
-                    .textFieldStyle(.roundedBorder)
+        VStack(spacing: 6) {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("價籤金額")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    TextField("0", text: $amountText)
+                        .keyboardType(.decimalPad)
+                        .font(.system(size: 34, weight: .semibold, design: .rounded).monospacedDigit())
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                }
+                Spacer()
                 currencyMenu(code: $sourceCode) { userPickedSource = true }
             }
 
-            Button {
-                let previousSource = sourceCode
-                sourceCode = targetCode
-                targetCode = previousSource
-                userPickedSource = true
-            } label: {
-                Image(systemName: "arrow.up.arrow.down")
-            }
-            .accessibilityLabel("交換幣別")
-
-            HStack(spacing: 10) {
-                Group {
-                    if let converted {
-                        Text(CurrencyInfo.info(for: targetCode).formatted(converted))
-                    } else if rates.snapshot == nil {
-                        Text("匯率載入中…")
-                    } else {
-                        Text("—")
+            HStack(spacing: 12) {
+                Rectangle().fill(.black.opacity(0.07)).frame(height: 1)
+                Button {
+                    withAnimation(.snappy) {
+                        let previousSource = sourceCode
+                        sourceCode = targetCode
+                        targetCode = previousSource
+                        userPickedSource = true
                     }
+                } label: {
+                    Image(systemName: "arrow.up.arrow.down")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(brandGradient, in: Circle())
+                        .shadow(color: Color(red: 0.25, green: 0.45, blue: 0.95).opacity(0.35), radius: 6, y: 3)
                 }
-                .font(.largeTitle.bold())
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, alignment: .trailing)
+                .accessibilityLabel("交換幣別")
+                Rectangle().fill(.black.opacity(0.07)).frame(height: 1)
+            }
+
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("換算結果")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Group {
+                        if let converted {
+                            Text(CurrencyInfo.info(for: targetCode).formatted(converted))
+                                .contentTransition(.numericText())
+                        } else if rates.snapshot == nil {
+                            Text("匯率載入中…")
+                        } else {
+                            Text("—")
+                        }
+                    }
+                    .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(brandGradient)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.45)
+                    .animation(.snappy, value: converted)
+                }
+                Spacer()
                 currencyMenu(code: $targetCode) {}
             }
         }
-        .padding()
-        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        .padding(18)
+        .background(.white.opacity(0.85), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(.black.opacity(0.05))
+        }
+        .shadow(color: .black.opacity(0.08), radius: 16, y: 8)
     }
 
     private var locationSection: some View {
         HStack {
             Image(systemName: "location.fill")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(brandGradient)
             if location.isLocating {
                 Text("判斷所在地中…")
                     .foregroundStyle(.secondary)
@@ -345,16 +433,44 @@ struct ContentView: View {
                 }
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(code.wrappedValue)
-                    .font(.headline)
+            HStack(spacing: 6) {
+                Text(Self.flag(for: code.wrappedValue))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(code.wrappedValue)
+                        .font(.headline)
+                    Text(CurrencyInfo.info(for: code.wrappedValue).nameZh)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
                 Image(systemName: "chevron.up.chevron.down")
-                    .font(.caption)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 8)
-            .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(Color(red: 0.35, green: 0.5, blue: 0.95).opacity(0.10),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
+    }
+
+    private var brandGradient: LinearGradient {
+        LinearGradient(
+            colors: [Color(red: 0.25, green: 0.45, blue: 0.98),
+                     Color(red: 0.10, green: 0.75, blue: 0.70)],
+            startPoint: .topLeading, endPoint: .bottomTrailing
+        )
+    }
+
+    private static func flag(for code: String) -> String {
+        let flags = [
+            "TWD": "🇹🇼", "JPY": "🇯🇵", "USD": "🇺🇸", "EUR": "🇪🇺", "CNY": "🇨🇳",
+            "HKD": "🇭🇰", "KRW": "🇰🇷", "THB": "🇹🇭", "VND": "🇻🇳", "SGD": "🇸🇬",
+            "MYR": "🇲🇾", "PHP": "🇵🇭", "IDR": "🇮🇩", "AUD": "🇦🇺", "GBP": "🇬🇧",
+            "CHF": "🇨🇭", "CAD": "🇨🇦", "NZD": "🇳🇿", "MOP": "🇲🇴", "AED": "🇦🇪",
+            "INR": "🇮🇳", "TRY": "🇹🇷", "CZK": "🇨🇿", "PLN": "🇵🇱",
+        ]
+        return flags[code] ?? "💱"
     }
 
     @MainActor
