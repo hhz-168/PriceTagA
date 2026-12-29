@@ -427,9 +427,9 @@ struct ContentView: View {
                     onPick()
                 } label: {
                     if code.wrappedValue == info.code {
-                        Label("\(info.code) \(info.nameZh)", systemImage: "checkmark")
+                        Label("\(info.code) \(info.localizedName)", systemImage: "checkmark")
                     } else {
-                        Text("\(info.code) \(info.nameZh)")
+                        Text("\(info.code) \(info.localizedName)")
                     }
                 }
             }
@@ -439,7 +439,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(code.wrappedValue)
                         .font(.headline)
-                    Text(CurrencyInfo.info(for: code.wrappedValue).nameZh)
+                    Text(CurrencyInfo.info(for: code.wrappedValue).localizedName)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -491,7 +491,7 @@ struct ContentView: View {
             if let best = candidates.first {
                 amountText = Self.amountString(best.value)
             } else {
-                ocrErrorMessage = "沒辨識到價格，請靠近一點、對準價籤再拍，或手動輸入金額。"
+                ocrErrorMessage = String(localized: "沒辨識到價格，請靠近一點、對準價籤再拍，或手動輸入金額。")
             }
         } catch {
             ocrErrorMessage = error.localizedDescription
@@ -530,7 +530,7 @@ struct ContentView: View {
 
     private static func timeString(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_Hant_TW")
+        formatter.locale = .current
         formatter.dateStyle = .short
         formatter.timeStyle = .short
         return formatter.string(from: date)

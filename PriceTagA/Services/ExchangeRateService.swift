@@ -73,9 +73,9 @@ final class ExchangeRateService: ObservableObject {
             } catch {
                 // 抓不到就沿用舊快取；完全沒快取才顯示錯誤
                 if snapshot == nil {
-                    lastErrorMessage = "匯率抓取失敗，請確認網路後再試一次。"
+                    lastErrorMessage = String(localized: "匯率抓取失敗，請確認網路後再試一次。")
                 } else {
-                    lastErrorMessage = "匯率更新失敗，先用上次的匯率。"
+                    lastErrorMessage = String(localized: "匯率更新失敗，先用上次的匯率。")
                 }
             }
         }

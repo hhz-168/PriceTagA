@@ -40,9 +40,9 @@ final class LocationCurrencyService: NSObject, ObservableObject {
             retriedForStaleLocation = false
             manager.requestLocation()
         case .denied, .restricted:
-            errorMessage = "定位權限未開啟，可到「設定」允許，或手動選幣別。"
+            errorMessage = String(localized: "定位權限未開啟，可到「設定」允許，或手動選幣別。")
         @unknown default:
-            errorMessage = "定位狀態不明，請手動選幣別。"
+            errorMessage = String(localized: "定位狀態不明，請手動選幣別。")
         }
     }
 
@@ -52,18 +52,18 @@ final class LocationCurrencyService: NSObject, ObservableObject {
                 guard let self else { return }
                 self.isLocating = false
                 if let error {
-                    self.errorMessage = "所在地查詢失敗：\(error.localizedDescription)"
+                    self.errorMessage = String(localized: "所在地查詢失敗：\(error.localizedDescription)")
                     return
                 }
                 guard let placemark = placemarks?.first, let code = placemark.isoCountryCode else {
-                    self.errorMessage = "查不到所在地國家，請手動選幣別。"
+                    self.errorMessage = String(localized: "查不到所在地國家，請手動選幣別。")
                     return
                 }
                 self.countryCode = code
                 self.countryName = placemark.country
                 self.currencyCode = CurrencyInfo.currencyCode(forCountryCode: code)
                 if self.currencyCode == nil {
-                    self.errorMessage = "無法判斷 \(placemark.country ?? code) 的幣別，請手動選。"
+                    self.errorMessage = String(localized: "無法判斷 \(placemark.country ?? code) 的幣別，請手動選。")
                 }
             }
         }
@@ -80,7 +80,7 @@ extension LocationCurrencyService: CLLocationManagerDelegate {
                 if isAuthorized {
                     locate()
                 } else {
-                    errorMessage = "定位權限未開啟，可手動選幣別。"
+                    errorMessage = String(localized: "定位權限未開啟，可手動選幣別。")
                 }
             }
         }
@@ -104,7 +104,7 @@ extension LocationCurrencyService: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
             isLocating = false
-            errorMessage = "定位失敗：\(error.localizedDescription)"
+            errorMessage = String(localized: "定位失敗：\(error.localizedDescription)")
         }
     }
 }

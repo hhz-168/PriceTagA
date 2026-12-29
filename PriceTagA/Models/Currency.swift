@@ -8,6 +8,11 @@ struct CurrencyInfo: Identifiable, Hashable {
 
     var id: String { code }
 
+    /// 依系統語言顯示幣別名稱（nameZh 為繁中備援）
+    var localizedName: String {
+        Locale.current.localizedString(forCurrencyCode: code) ?? nameZh
+    }
+
     /// 常見旅遊幣別。匯率 API 支援 160+ 種，這裡只列選單常用的；
     /// 定位判出的幣別不在清單內時，仍可顯示與換算（見 info(for:)）。
     static let common: [CurrencyInfo] = [
@@ -40,7 +45,7 @@ struct CurrencyInfo: Identifiable, Hashable {
     static func info(for code: String) -> CurrencyInfo {
         if let found = common.first(where: { $0.code == code }) { return found }
         // 不在常用清單：用系統 locale 給名稱與小數位數，符號退回代碼本身
-        let locale = Locale(identifier: "zh_Hant_TW")
+        let locale = Locale.current
         let name = locale.localizedString(forCurrencyCode: code) ?? code
         let digits = NumberFormatter().currencyFractionDigits(for: code)
         return CurrencyInfo(code: code, nameZh: name, symbol: code, fractionDigits: digits)

@@ -56,7 +56,7 @@ enum PriceOCRService {
 
     enum OCRFailure: LocalizedError {
         case invalidImage
-        var errorDescription: String? { "這張照片無法辨識，請換一張再試。" }
+        var errorDescription: String? { String(localized: "這張照片無法辨識，請換一張再試。") }
     }
 }
 
