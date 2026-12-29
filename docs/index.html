@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceTagA 價籤換算 — 拍價籤，自動換算</title>
+<meta name="description" content="拍下國外超市價籤，PriceTagA 用 iOS 內建 OCR 辨識價格，依所在地判斷幣別，換算成台幣或其他貨幣。免打字、免 AI、12 語系。">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; color: #1a1d26;
+         background: linear-gradient(160deg, #eef2ff 0%, #e6faf5 55%, #fff 100%); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 18px rgba(40,110,230,.35); }
+  header .name { font-size: 22px; font-weight: 800; }
+  header .lang { margin-left: auto; display: flex; gap: 8px; }
+  header .lang button { border: 1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.8);
+    border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  header .lang button.on { background: linear-gradient(120deg,#4073fa,#1abfb3); color: #fff; border-color: transparent; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; margin-top: 56px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(34px, 5.5vw, 54px); line-height: 1.15; letter-spacing: -.5px; }
+  h1 .grad { background: linear-gradient(120deg,#4073fa,#1abfb3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 18px; font-size: 18px; line-height: 1.65; color: #4a4f5e; }
+  .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta a { text-decoration: none; font-weight: 700; border-radius: 16px; padding: 14px 24px; font-size: 16px; }
+  .cta .main { background: linear-gradient(120deg,#4073fa,#1abfb3); color: #fff; box-shadow: 0 10px 24px rgba(40,110,230,.35); }
+  .cta .ghost { background: rgba(255,255,255,.85); color: #1a1d26; border: 1px solid rgba(0,0,0,.08); }
+  .phone { justify-self: center; width: min(330px, 82vw); border-radius: 44px; overflow: hidden;
+           box-shadow: 0 30px 60px rgba(20,40,90,.28); border: 6px solid #11131a; }
+  .phone img { display: block; width: 100%; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 64px; }
+  .feat { background: rgba(255,255,255,.85); border: 1px solid rgba(0,0,0,.05); border-radius: 20px; padding: 22px; }
+  .feat .ico { font-size: 30px; }
+  .feat h3 { margin: 10px 0 6px; font-size: 17px; }
+  .feat p { color: #4a4f5e; line-height: 1.6; font-size: 15px; }
+  footer { margin-top: 64px; color: #8a8f9e; font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { color: #4073fa; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="PriceTagA">
+    <div class="name">PriceTagA</div>
+    <div class="lang">
+      <button data-l="zh" class="on">繁中</button>
+      <button data-l="en">EN</button>
+      <button data-l="ja">日本語</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-i="title">拍價籤，<span class="grad">自動換算</span></h1>
+      <p class="sub" data-i="sub">在國外超市看到價籤，不用打字、不用心算。拍一張照，PriceTagA 用 iOS 內建 OCR 辨識價格（分得清含稅／未稅），依所在地判斷幣別，立刻換算成台幣或其他貨幣。</p>
+      <div class="cta">
+        <a class="main" href="https://apps.apple.com/app/id6853441755" data-i="cta1">App Store 下載</a>
+        <a class="ghost" href="https://github.com/hhz-168/PriceTagA" data-i="cta2">GitHub 原始碼</a>
+      </div>
+    </div>
+    <div class="phone"><img id="shot" src="shot-zh.jpg" alt="PriceTagA screenshot"></div>
+  </section>
+
+  <section class="feats">
+    <div class="feat"><div class="ico">📷</div><h3 data-i="f1t">拍照辨識</h3><p data-i="f1p">裝置端 Vision OCR，照片不上傳。多國價籤關鍵字：含稅／未稅、總計、單價都分得清。</p></div>
+    <div class="feat"><div class="ico">📍</div><h3 data-i="f2t">定位判幣別</h3><p data-i="f2p">到日本自動日圓、到韓國自動韓元。手動選過就記住，不會被定位覆寫。</p></div>
+    <div class="feat"><div class="ico">💱</div><h3 data-i="f3t">免費匯率</h3><p data-i="f3p">匯率 8 小時抓一次並快取，離線也能用上次的匯率換算。160+ 種貨幣。</p></div>
+    <div class="feat"><div class="ico">🌍</div><h3 data-i="f4t">12 語系</h3><p data-i="f4p">繁中、英文、日文、韓文、簡中、泰文、越南文、德文、法文、西文、義文、印尼文。</p></div>
+    <div class="feat"><div class="ico">🔒</div><h3 data-i="f5t">不收集資料</h3><p data-i="f5p">無帳號、無追蹤、無廣告。照片與定位只在你的手機上處理。</p></div>
+    <div class="feat"><div class="ico">⚡</div><h3 data-i="f6t">免 AI、免訂閱</h3><p data-i="f6p">不用 AI API、不用付費訂閱，免費使用。</p></div>
+  </section>
+
+  <footer>
+    <span>© 2026 HAO FU TECHNOLOGY CO., LTD.</span>
+    <a href="https://github.com/hhz-168/PriceTagA/blob/main/PRIVACY.md" data-i="privacy">隱私政策</a>
+    <a href="https://github.com/hhz-168/PriceTagA/issues" data-i="support">支援</a>
+    <span data-i="rates">匯率來源：ExchangeRate-API</span>
+  </footer>
+</div>
+<script>
+const I = {
+  zh: { shot: "shot-zh.jpg" },
+  en: {
+    shot: "shot-en.jpg",
+    title: 'Snap a price tag, <span class="grad">get your currency</span>',
+    sub: "No typing, no mental math abroad. Take a photo — PriceTagA reads the price with on-device iOS OCR (tax-included vs excluded included), detects the local currency from your location, and converts instantly.",
+    cta1: "Download on the App Store", cta2: "Source on GitHub",
+    f1t: "Photo recognition", f1p: "On-device Vision OCR; photos never leave your phone. Multilingual tag keywords: tax, total, unit price.",
+    f2t: "Location currency", f2p: "Yen in Japan, won in Korea — automatically. Your manual choice is remembered.",
+    f3t: "Free exchange rates", f3p: "Rates refresh every 8 hours and cache for offline use. 160+ currencies.",
+    f4t: "12 languages", f4p: "Traditional & Simplified Chinese, English, Japanese, Korean, Thai, Vietnamese, German, French, Spanish, Italian, Indonesian.",
+    f5t: "No data collected", f5p: "No accounts, no tracking, no ads. Photos and location stay on your device.",
+    f6t: "No AI, no subscription", f6p: "No AI APIs, no paywall. Free to use.",
+    privacy: "Privacy Policy", support: "Support", rates: "Rates: ExchangeRate-API"
+  },
+  ja: {
+    shot: "shot-ja.jpg",
+    title: '値札を撮って、<span class="grad">自動換算</span>',
+    sub: "海外のスーパーで入力も暗算も不要。写真を撮るだけ——iOS内蔵OCRが価格を認識（税込・税抜も判別）、現在地から通貨を判定して即換算します。",
+    cta1: "App Storeでダウンロード", cta2: "GitHubソース",
+    f1t: "撮影して認識", f1p: "端末内Vision OCR、写真はアップロードされません。多言語の値札キーワード対応。",
+    f2t: "現在地で通貨判定", f2p: "日本では円、韓国ではウォンを自動判定。手動選択は記憶されます。",
+    f3t: "無料の為替レート", f3p: "8時間ごとに更新してキャッシュ、オフラインでも換算可能。160以上の通貨。",
+    f4t: "12言語対応", f4p: "繁体字・簡体字・英語・日本語・韓国語・タイ語・ベトナム語・ドイツ語・フランス語・スペイン語・イタリア語・インドネシア語。",
+    f5t: "データ収集なし", f5p: "アカウント・追跡・広告なし。写真と位置情報は端末内のみ。",
+    f6t: "AI不要・購読不要", f6p: "AI APIも有料購読も不要。無料で使えます。",
+    privacy: "プライバシーポリシー", support: "サポート", rates: "為替出典：ExchangeRate-API"
+  }
+};
+const orig = {};
+document.querySelectorAll("[data-i]").forEach(el => orig[el.dataset.i] = el.innerHTML);
+function setLang(l) {
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  document.getElementById("shot").src = I[l].shot;
+  document.querySelectorAll("[data-i]").forEach(el => {
+    el.innerHTML = (l === "zh" ? orig[el.dataset.i] : (I[l][el.dataset.i] || orig[el.dataset.i]));
+  });
+  document.documentElement.lang = l === "zh" ? "zh-Hant" : l;
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+</script>
+</body>
+</html>
