@@ -1,21 +1,46 @@
-# PriceTagA 價籤換算
+<p align="center">
+  <img src="docs/icon.png" width="120" alt="PriceTagA icon">
+</p>
 
-原生 SwiftUI iOS app：拍國外價籤，用 iOS 內建 Vision OCR 辨識價格，
-依所在地判斷幣別，換算成台幣（或其他幣別）。**完全不用 AI、不上傳照片。**
+<h1 align="center">PriceTagA 價籤換算</h1>
+
+<p align="center">
+  <b>拍價籤，自動換算。</b><br>
+  在國外超市看到價籤，不用打字、不用心算——拍一張照，立刻換算成台幣或其他貨幣。
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6853441755"><img src="https://img.shields.io/badge/App_Store-下載-0D96F6?logo=apple&logoColor=white" alt="App Store"></a>
+  <a href="https://hhz-168.github.io/PriceTagA/"><img src="https://img.shields.io/badge/官方網頁-hhz--168.github.io-1abfb3" alt="Website"></a>
+  <img src="https://img.shields.io/badge/iOS-17%2B-black?logo=apple" alt="iOS 17+">
+  <img src="https://img.shields.io/badge/語系-12-blue" alt="12 languages">
+  <img src="https://img.shields.io/badge/價格-免費-brightgreen" alt="Free">
+</p>
+
+<p align="center">
+  <img src="docs/shot-zh.jpg" width="240" alt="繁體中文介面">
+  <img src="docs/shot-en.jpg" width="240" alt="English UI">
+  <img src="docs/shot-ja.jpg" width="240" alt="日本語UI">
+</p>
 
 ## 功能
 
-- **拍照 / 相簿選圖** → Vision（`VNRecognizeTextRequest`）裝置端 OCR
-- **價格挑選**：一張價籤常有多個數字（未稅/含稅、單位價格、折扣），
-  用規則評分排序，自動選最可能的，其餘列成候選可點選，也可手動改金額。
-  評分分三層：通用訊號（字體大小、數字格式、金額量級）+
-  幣別訊號（依定位幣別比對符號、無小數幣別不該有小數、該幣別常見金額範圍）+
-  多國語言關鍵字（含稅/未稅、總計/小計、單位價格，涵蓋日/中/韓/泰/越/英/德/法/西/義等）
-- **地點判幣別**：定位一次 → 反查國家 → 對應幣別（只判國家，不持續追蹤）；
-  手動選過幣別後不會被定位覆寫，定位失敗可手動選
-- **匯率 8 小時快取**：開 app / 回到前景時檢查，超過 8 小時才上網抓，
-  抓不到就沿用舊快取（離線也能換算），也可手動立即更新
-- **目標幣別**預設台幣，可換其他幣別；來源/目標可一鍵交換
+- 📷 **拍照辨識** — iOS 內建 Vision OCR 在裝置端辨識價格，照片不上傳。分得清含稅／未稅、總計／小計、單位價格、折扣（多國價籤關鍵字：日／中／韓／泰／越／英／德／法／西／義／印尼等）
+- 📍 **定位判幣別** — 到日本自動日圓、到韓國自動韓元。手動選過幣別就記住，不會被定位覆寫
+- 💱 **免費匯率** — 匯率 8 小時抓一次並快取，離線也能用上次的匯率換算，160+ 種貨幣
+- 🌍 **12 語系** — 繁中、英文、日文、韓文、簡中、泰文、越南文、德文、法文、西文、義文、印尼文
+- 🔒 **不收集資料** — 無帳號、無追蹤、無廣告。照片與定位只在手機上處理
+- ⚡ **免 AI、免訂閱** — 不用 AI API、不用付費訂閱，免費使用
+
+辨識結果會列出候選價格可點選，也可手動改金額；來源／目標幣別可一鍵交換。
+
+## 隱私
+
+- 照片只在裝置端 OCR，不上傳、不儲存
+- 定位只在按下判斷（或已授權時開啟 app）取一次粗略位置判國家
+- 唯一網路請求是抓匯率 JSON（不帶任何個人資料）
+
+詳見 [PRIVACY.md](PRIVACY.md)。
 
 ## 匯率來源（免費、免 key）
 
@@ -23,10 +48,13 @@
    （`open.er-api.com/v6/latest/USD`，每日更新一次、含 TWD，條款要求在 app 內標示來源，已標示）
 2. 備援：fawazahmed0 currency-api 的 CDN 靜態檔（jsDelivr，失敗再退 Cloudflare Pages 鏡像）
 
-注意：免費來源本身每日才更新一次，8 小時檢查是為了及時拿到新一天的資料，
-不是即時匯率。畫面上會顯示抓取時間。
+免費來源本身每日才更新一次，8 小時檢查是為了及時拿到新一天的資料，不是即時匯率。畫面上會顯示抓取時間。
 
-## 專案結構
+## 技術
+
+原生 SwiftUI，iOS 17+，iPhone only。價格挑選用三層規則評分：
+通用訊號（字體大小、數字格式、金額量級）＋幣別訊號（依定位幣別比對符號、
+無小數幣別不該有小數、該幣別常見金額範圍）＋多國語言關鍵字（含稅/未稅、總計/小計、單位價格）。
 
 ```
 PriceTagA/
@@ -39,27 +67,27 @@ PriceTagA/
     ExchangeRateService.swift  匯率抓取 + 8 小時快取 + 換算
     LocationCurrencyService.swift  定位判幣別
   Views/CameraPicker.swift     相機
-PriceTagATests/          PriceParser / 換算 / 快取邏輯測試
+PriceTagATests/                PriceParser / 換算 / 快取邏輯測試
 .github/workflows/ios.yml      GitHub Actions macOS runner 編譯 + 測試（免簽章）
+.github/workflows/testflight.yml  手動觸發：簽章 + 上傳 TestFlight
+docs/                          官方網頁（GitHub Pages）
+store-metadata/                App Store 12 語系文案
 ```
 
-需求：iOS 17+、Xcode 16+（本機 build 需要 Mac）。
-Bundle ID 暫定 `com.houzin.pricetaga`，上架前可改。
+Bundle ID `com.houzin.pricetaga`。
 
-## Build 與上 TestFlight
+## Build
 
-這台開發機（Linux/Windows）跑不了 Xcode，流程走 GitHub：
+需要 Mac + Xcode 16+。沒有 Mac 也能走 GitHub Actions：
+push 後 `ios.yml` 在 macOS runner 編譯 + 跑測試（免簽章）；
+`testflight.yml` 手動觸發可簽章並上傳 TestFlight（需在 repo 設定 App Store Connect API secrets）。
 
-1. 推上 GitHub repo → Actions 自動在 macOS runner 編譯 + 跑測試（免簽章，驗證程式可編譯）
-   - 注意：private repo 的 macOS runner 分鐘數計費倍率較高，public repo 免費
-2. 要裝到 iPhone 實測：需要簽章 + TestFlight。在 repo 設定 Apple 簽章 secrets
-   （iOS distribution 憑證 + provisioning profile，或用 App Store Connect API key 自動簽章），
-   再加 archive/upload workflow
-3. App Store 上架：App Store Connect 建 app、填隱私標籤
-   （定位只用於判幣別、照片不上傳、無追蹤）、截圖、審查
+## English
 
-## 隱私
+**PriceTagA** — snap a foreign price tag and get the price in your own currency.
+On-device iOS Vision OCR reads the price (tax-included vs excluded included),
+your location detects the local currency, and free exchange rates (cached 8 hours,
+works offline) convert it instantly. No AI, no account, no tracking, no subscription.
+12 languages. Free on the [App Store](https://apps.apple.com/app/id6853441755).
 
-- 照片只在裝置端 OCR，不上傳、不儲存
-- 定位只在按下判斷（或已授權時開啟 app）取一次粗略位置判國家
-- 唯一網路請求是抓匯率 JSON（不帶任何個人資料）
+© 2026 HAO FU TECHNOLOGY CO., LTD.
