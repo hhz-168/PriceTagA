@@ -74,6 +74,7 @@ struct ContentView: View {
             }
         }
         .preferredColorScheme(.light)
+        .onAppear { seedDemoIfRequested() }
         .task {
             await rates.refreshIfNeeded()
             if location.isAuthorized { location.locate() }
@@ -472,6 +473,47 @@ struct ContentView: View {
             "INR": "🇮🇳", "TRY": "🇹🇷", "CZK": "🇨🇿", "PLN": "🇵🇱",
         ]
         return flags[code] ?? "💱"
+    }
+
+    /// 上架截圖用：以 -PriceTagDemo 啟動時載入示範價籤與結果
+    private func seedDemoIfRequested() {
+        guard ProcessInfo.processInfo.arguments.contains("-PriceTagDemo"),
+              image == nil else { return }
+        image = Self.demoTagImage()
+        candidates = [
+            PriceCandidate(value: 300, rawText: "300", lineText: "税込 300円", score: 10),
+            PriceCandidate(value: 278, rawText: "278", lineText: "本体価格 278円", score: 5),
+        ]
+        recognizedLines = [
+            RecognizedLine(text: "おにぎり 塩むすび", height: 0.05),
+            RecognizedLine(text: "税込 300円", height: 0.09),
+            RecognizedLine(text: "本体価格 278円", height: 0.04),
+        ]
+        amountText = "300"
+        sourceCode = "JPY"
+        targetCode = "TWD"
+        userPickedSource = true
+    }
+
+    private static func demoTagImage() -> UIImage {
+        let size = CGSize(width: 1200, height: 760)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            UIColor(red: 0.99, green: 0.96, blue: 0.84, alpha: 1).setFill()
+            ctx.fill(CGRect(origin: .zero, size: size))
+            let center = NSMutableParagraphStyle()
+            center.alignment = .center
+            func draw(_ text: String, y: CGFloat, font: UIFont, color: UIColor) {
+                (text as NSString).draw(
+                    in: CGRect(x: 0, y: y, width: size.width, height: font.lineHeight + 10),
+                    withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: center])
+            }
+            draw("おにぎり 塩むすび", y: 90, font: .systemFont(ofSize: 72, weight: .semibold),
+                 color: UIColor(red: 0.35, green: 0.27, blue: 0.12, alpha: 1))
+            draw("税込 300円", y: 250, font: .systemFont(ofSize: 170, weight: .bold),
+                 color: UIColor(red: 0.78, green: 0.16, blue: 0.16, alpha: 1))
+            draw("本体価格 278円", y: 520, font: .systemFont(ofSize: 64),
+                 color: UIColor(red: 0.43, green: 0.37, blue: 0.24, alpha: 1))
+        }
     }
 
     @MainActor
