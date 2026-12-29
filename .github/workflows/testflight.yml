@@ -63,12 +63,15 @@ jobs:
           DIST_KEY_PATH="$RUNNER_TEMP/signing/dist.key" \
             python3 .github/scripts/manual_signing.py "$RUNNER_TEMP/signing"
           P12_PASS="$(uuidgen)"
+          # OpenSSL 3 defaults (AES-256/SHA-256 MAC) fail macOS security
+          # import with "MAC verification failed"; use legacy PBE/MAC.
           openssl pkcs12 -export \
             -inkey "$RUNNER_TEMP/signing/dist.key" \
             -in "$RUNNER_TEMP/signing/cert.pem" \
             -name "Apple Distribution" \
             -out "$RUNNER_TEMP/signing/dist.p12" \
-            -passout "pass:$P12_PASS"
+            -passout "pass:$P12_PASS" \
+            -certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg SHA1
           KC_PASS="$(uuidgen)"
           security create-keychain -p "$KC_PASS" "$RUNNER_TEMP/build.keychain"
           security set-keychain-settings -lut 21600 "$RUNNER_TEMP/build.keychain"
